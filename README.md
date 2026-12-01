@@ -3,7 +3,9 @@
 A funscript player for the Mac that drives an SR6 (or OSR2) over USB with multi-axis TCode v0.3, and a Studio that tracks motion in
 a video and makes multi-axis scripts from it.
 
-**This is a test version.** It was developed and tried with one Mac and one SR6. Expect rough edges, and read the safety part first.
+**This is a free test version; its source isn't published.** Later versions may be free or paid.
+
+**Read this first:** It was developed and tried with one Mac and one SR6. Expect rough edges, and read the safety part first.
 
 ## What it does
 
@@ -54,15 +56,7 @@ Everything stays on your computer: settings, library, pictures and tracking in `
 the tracked data too" is ticked in Studio's Save step, a small file goes into a hidden `.galaxy` folder beside the video. Exported
 funscripts are new files beside the video.
 
-## Building it yourself
+## Licence
 
-You need Node 20 or newer and Rust. `bash scripts/setup-mac.sh` installs what is missing.
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Builds the engine and opens the app with live reload |
-| `npm test` | All tests |
-| `npm run package` | `dist/Galaxy Player.app` and a zip of it |
-
-`src/main` is the Electron main process, `src/renderer` the interface (React), `src/shared` what both use, `engine/core` the motion, script and
-tracking engine in Rust, `engine/node` its bridge to Electron. [DESIGN.md](DESIGN.md) and [MOTION.md](MOTION.md) are the rules of the interface.
+Free to use for yourself; please don't pass it on, point others here instead. The whole agreement is in [LICENSE](LICENSE), other
+people's software in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -4,6 +4,7 @@
   "version": "0.1.0-beta.1",
   "description": "Funscript player with multi-axis TCode output",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./out/main/index.js",
   "scripts": {
     "engine": "node scripts/build-engine.mjs",
