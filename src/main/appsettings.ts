@@ -73,7 +73,7 @@ function diagnostics(): string {
     tail = '(no log)'
   }
   return [
-    `Galaxis Funscriptor ${a.version} · engine ${a.engine} · ${a.mpv}`,
+    `Galaxis Funscripter ${a.version} · engine ${a.engine} · ${a.mpv}`,
     `${process.platform} ${process.arch} · Electron ${process.versions.electron}`,
     `Device: ${a.device}`,
     `Library: ${a.library}`,
@@ -113,7 +113,7 @@ export function registerSettings(getWindow: () => BrowserWindow | null, shortcut
   })
   ipcMain.handle('settings:export', async (): Promise<string | null> => {
     saveNow()
-    const opts: Electron.SaveDialogOptions = { title: 'Export settings', defaultPath: 'Galaxis Funscriptor settings.json' }
+    const opts: Electron.SaveDialogOptions = { title: 'Export settings', defaultPath: 'Galaxis Funscripter settings.json' }
     const win = getWindow()
     const r = win ? await dialog.showSaveDialog(win, opts) : await dialog.showSaveDialog(opts)
     if (r.canceled || !r.filePath) return null
@@ -131,7 +131,7 @@ export function registerSettings(getWindow: () => BrowserWindow | null, shortcut
     if (r.canceled || !r.filePaths[0]) return null
     try {
       const data = JSON.parse(readFileSync(r.filePaths[0], 'utf8')) as { galaxyPlayer?: number; files?: Record<string, unknown> }
-      if (data.galaxyPlayer !== 1 || !data.files) return "That isn't a Galaxis Funscriptor settings file."
+      if (data.galaxyPlayer !== 1 || !data.files) return "That isn't a Galaxis Funscripter settings file."
       saveNow()
       const dir = backup()
       for (const f of DATA_FILES) if (data.files[f]) writeFileSync(join(app.getPath('userData'), f), JSON.stringify(data.files[f], null, 2))

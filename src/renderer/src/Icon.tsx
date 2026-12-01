@@ -1,4 +1,4 @@
-// The Galaxis Funscriptor icon set (24×24, 1.75 stroke, currentColor), inlined so it takes the text colour.
+// The Galaxis Funscripter icon set (24×24, 1.75 stroke, currentColor), inlined so it takes the text colour.
 const files = import.meta.glob('./assets/icons/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<
   string,
   string

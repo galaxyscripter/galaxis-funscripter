@@ -81,7 +81,7 @@ function shaderSource(f: VrFormat): string {
   const eye = f.stereo === 'sbs' ? 'uv.x *= 0.5;' : f.stereo === 'tb' ? 'uv.y *= 0.5;' : ''
   const param = (name: string, value: number): string =>
     `//!PARAM ${name}\n//!TYPE float\n${value}\n`
-  return `// Galaxis Funscriptor: VR (${f.projection}, ${f.stereo}) flattened to a camera view. Generated.
+  return `// Galaxis Funscripter: VR (${f.projection}, ${f.stereo}) flattened to a camera view. Generated.
 ${param('yaw', 0)}
 ${param('pitch', 0)}
 ${param('hfov', 1.75)}

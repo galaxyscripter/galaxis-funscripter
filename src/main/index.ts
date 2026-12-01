@@ -28,7 +28,7 @@ function createWindow(): void {
     height: 930,
     minWidth: 960,
     minHeight: 600,
-    title: 'Galaxis Funscriptor',
+    title: 'Galaxis Funscripter',
     // Transparent so the video view underneath the page shows through the video area.
     // The page paints everything else (see .video in styles.css).
     backgroundColor: '#00000000',
@@ -242,7 +242,7 @@ app.on('open-file', (e, path) => {
 })
 
 app.whenReady().then(() => {
-  log.info(`Galaxis Funscriptor ${app.getVersion()} starting on ${process.platform} ${process.arch}`)
+  log.info(`Galaxis Funscripter ${app.getVersion()} starting on ${process.platform} ${process.arch}`)
   registerSettings(() => mainWindow, buildMenu)
   buildMenu()
   registerEstopShortcut()

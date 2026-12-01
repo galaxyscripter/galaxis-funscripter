@@ -2,7 +2,7 @@
 name = "galaxy-engine"
 version = "0.1.0"
 edition = "2021"
-description = "Galaxis Funscriptor engine bridge for Electron (NAPI-RS)"
+description = "Galaxis Funscripter engine bridge for Electron (NAPI-RS)"
 publish = false
 
 [lib]

@@ -3,7 +3,7 @@ import { appendFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Log file you can send when something goes wrong.
- *  Mac: ~/Library/Logs/Galaxis Funscriptor/galaxis.log */
+ *  Mac: ~/Library/Logs/Galaxis Funscripter/galaxis.log */
 export const logFile = (() => {
   const dir = app.getPath('logs')
   mkdirSync(dir, { recursive: true })

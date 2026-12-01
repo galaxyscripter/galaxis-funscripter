@@ -1,4 +1,4 @@
-/* Galaxis Funscriptor: the design language as it is. The app and the boards use this same file. */
+/* Galaxis Funscripter: the design language as it is. The app and the boards use this same file. */
 .g {
   --window: #070707; --panel: #121212; --card: #1b1b1b; --field: #0b0b0b; --lane: #0b0b0b; --control: #282828; --hover: #323232; --chosen: #464646; --pop: #202020;
   --ink: #ffffff; --quiet: #a6a6a6; --off: #626262; --line: #2a2a2a; --edge: #3a3a3a; --knob: #e2e2e2; --track: #4a4a4a; --fill: #a6a6a6;

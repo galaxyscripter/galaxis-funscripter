@@ -283,7 +283,7 @@ pub fn to_funscript(actions: &[Action]) -> String {
         })
         .collect();
     format!(
-        "{{\"version\":\"1.0\",\"inverted\":false,\"range\":100,\"metadata\":{{\"creator\":\"Galaxis Funscriptor (generated)\"}},\"actions\":[{}]}}\n",
+        "{{\"version\":\"1.0\",\"inverted\":false,\"range\":100,\"metadata\":{{\"creator\":\"Galaxis Funscripter (generated)\"}},\"actions\":[{}]}}\n",
         body.join(",")
     )
 }

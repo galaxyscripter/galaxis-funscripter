@@ -263,7 +263,7 @@ export interface UiSettings {
   fullscreenControls: 'auto' | 'always'
   reduceMotion: boolean
   heatmap: boolean
-  /** The tabs there are besides Play. Studio off: Galaxis Funscriptor only plays scripts. */
+  /** The tabs there are besides Play. Studio off: Galaxis Funscripter only plays scripts. */
   library: boolean
   studio: boolean
   /** What there is when it starts: nothing in Play, or the last video where it was left. */

@@ -1,4 +1,4 @@
-# Galaxis Funscriptor — motion language
+# Galaxis Funscripter — motion language
 
 The values are `motion.css`; the boards and the app
 use that same file. What things look like is DESIGN.md.

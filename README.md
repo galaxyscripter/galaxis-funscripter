@@ -1,6 +1,6 @@
 <img src="build/icon.png" width="128" alt="">
 
-# Galaxis Funscriptor (beta)
+# Galaxis Funscripter (beta)
 
 A funscript player for the Mac that drives an SR6 (or OSR2) over USB with multi-axis TCode v0.3, and a Studio that tracks motion in
 a video and makes multi-axis scripts from it.
@@ -35,8 +35,8 @@ You use it at your own risk; there is no warranty of any kind.
 
 You need a Mac with Apple silicon, macOS 13 or newer, and [Homebrew](https://brew.sh).
 
-1. `brew install mpv ffmpeg` (Galaxis Funscriptor uses mpv to play and ffmpeg for pictures and tracking; it doesn't contain them)
-2. Download the zip from Releases and unpack it. Move Galaxis Funscriptor into Applications.
+1. `brew install mpv ffmpeg` (Galaxis Funscripter uses mpv to play and ffmpeg for pictures and tracking; it doesn't contain them)
+2. Download the zip from Releases and unpack it. Move Galaxis Funscripter into Applications.
 3. It isn't signed with an Apple account, so macOS refuses it the first time: open it once, then System Settings > Privacy & Security >
    Open Anyway.
 
@@ -52,11 +52,11 @@ No device? Device > Connection > Use simulated SR6 tries everything without one.
 ## Reporting
 
 Please open an issue. Settings > About > Copy diagnostics gives versions and the last log lines; look through it before you post it, it
-contains names of your files. Logs are in `~/Library/Logs/Galaxis Funscriptor/`.
+contains names of your files. Logs are in `~/Library/Logs/Galaxis Funscripter/`.
 
 ## What it keeps, and where
 
-Everything stays on your computer: settings, library, pictures and tracking in `~/Library/Application Support/Galaxis Funscriptor/`. If "Save
+Everything stays on your computer: settings, library, pictures and tracking in `~/Library/Application Support/Galaxis Funscripter/`. If "Save
 the tracked data too" is ticked in Studio's Save step, a small file goes into a hidden `.galaxy` folder beside the video. Exported
 funscripts are new files beside the video.
 

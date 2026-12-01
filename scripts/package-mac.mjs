@@ -1,4 +1,4 @@
-// Makes "Galaxis Funscriptor.app" and a zip of it in dist/, from the Electron that is already installed. Nothing is downloaded.
+// Makes "Galaxis Funscripter.app" and a zip of it in dist/, from the Electron that is already installed. Nothing is downloaded.
 // The app is signed ad hoc only (no Apple account), so testers have to allow it once: see README.md.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
@@ -8,7 +8,7 @@ import { join } from 'node:path'
 const root = join(import.meta.dirname, '..')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const NAME = pkg.productName
-const ID = 'app.galaxis.funscriptor'
+const ID = 'app.galaxis.funscripter'
 const dist = join(root, 'dist')
 const app = join(dist, `${NAME}.app`)
 const engine = readdirSync(join(root, 'engine/node')).filter((f) => f.endsWith(`darwin-${process.arch}.node`))
@@ -74,7 +74,7 @@ if (existsSync(icon)) cpSync(icon, join(res, 'electron.icns'))
 
 run('codesign', '--force', '--deep', '--sign', '-', app)
 run('codesign', '--verify', '--deep', '--strict', app)
-const zip = join(dist, `Galaxis-Funscriptor-${pkg.version}-mac-${process.arch}.zip`)
+const zip = join(dist, `Galaxis-Funscripter-${pkg.version}-mac-${process.arch}.zip`)
 rmSync(zip, { force: true })
 run('ditto', '-c', '-k', '--keepParent', app, zip)
 console.log(app)

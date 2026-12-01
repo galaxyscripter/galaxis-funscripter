@@ -382,7 +382,7 @@ function About() {
     <>
       <p className="about-name">
         <Logo size={40} />
-        Galaxis Funscriptor {a?.version}
+        Galaxis Funscripter {a?.version}
       </p>
       <dl className="facts">
         <dt>Engine</dt>

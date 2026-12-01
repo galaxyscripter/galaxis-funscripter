@@ -35,7 +35,7 @@ impl SimDevice {
     /// Replies the simulated device gives to handshake requests.
     pub fn reply(&self, request: &str) -> Option<&'static str> {
         match request.trim() {
-            "D0" => Some("Galaxis Funscriptor simulated SR6"),
+            "D0" => Some("Galaxis Funscripter simulated SR6"),
             "D1" => Some("TCode v0.3"),
             "D2" => Some("L0 L1 L2 R0 R1 R2 V0 A1"),
             _ => None,

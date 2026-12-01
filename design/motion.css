@@ -1,4 +1,4 @@
-/* Galaxis Funscriptor: how things move. The app and the boards use this same file. See MOTION.md. */
+/* Galaxis Funscripter: how things move. The app and the boards use this same file. See MOTION.md. */
 .g { --k: 1; --move: 1; --fast: calc(160ms * var(--k)); --menu: calc(240ms * var(--k)); --norm: calc(320ms * var(--k)); --slow: calc(460ms * var(--k)); --long: calc(800ms * var(--k)); --out: calc(140ms * var(--k));
   --ease: cubic-bezier(0.16, 1, 0.3, 1); --glide: cubic-bezier(0.6, 0, 0.1, 1); --soft: cubic-bezier(0.3, 0, 0.3, 1); --leave: cubic-bezier(0.5, 0, 0.8, 0.4); }
 .g.slowed { --k: 5; }

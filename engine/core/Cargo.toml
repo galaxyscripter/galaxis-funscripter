@@ -2,7 +2,7 @@
 name = "galaxy-core"
 version = "0.1.0"
 edition = "2021"
-description = "Galaxis Funscriptor engine logic: scripts, timing, TCode, devices"
+description = "Galaxis Funscripter engine logic: scripts, timing, TCode, devices"
 publish = false
 
 [dependencies]

@@ -1,6 +1,6 @@
 {
-  "name": "galaxis-funscriptor",
-  "productName": "Galaxis Funscriptor",
+  "name": "galaxis-funscripter",
+  "productName": "Galaxis Funscripter",
   "version": "0.1.0-beta.1",
   "description": "Funscript player with multi-axis TCode output",
   "private": true,
