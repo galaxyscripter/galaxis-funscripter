@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Galaxy Player — one-time Mac setup. Safe to run again: it skips anything already installed.
+# Galaxis Funscriptor — one-time Mac setup. Safe to run again: it skips anything already installed.
 # Run from the app folder:   bash scripts/setup-mac.sh
 set -euo pipefail
 

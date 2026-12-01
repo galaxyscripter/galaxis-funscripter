@@ -9072,3 +9072,22 @@ html.light .popup .facts {
 .titlebar:has(+ .studio-bar) {
   box-shadow: none;
 }
+
+.logo {
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.logo .now {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.about-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

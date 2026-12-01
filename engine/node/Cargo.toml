@@ -2,7 +2,7 @@
 name = "galaxy-engine"
 version = "0.1.0"
 edition = "2021"
-description = "Galaxy Player engine bridge for Electron (NAPI-RS)"
+description = "Galaxis Funscriptor engine bridge for Electron (NAPI-RS)"
 publish = false
 
 [lib]

@@ -839,7 +839,7 @@ function FillGaps({ tuning, info }: { tuning: TuningState; info: AxisInfo[] }) {
         <section>
           <span className="set-label">Export as script files · optional</span>
           <p className="hint">
-            The filled axes already play in Galaxy Player. Export writes them beside the video for other players:{' '}
+            The filled axes already play in Galaxis. Export writes them beside the video for other players:{' '}
             {out.map((o) => fileName(o.exportPath!)).join(', ')}.
           </p>
           <div className="field-row">

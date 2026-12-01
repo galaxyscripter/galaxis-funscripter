@@ -1,3 +1,4 @@
+import './start'
 import { app, BrowserWindow, dialog, ipcMain, Menu, shell, type MenuItemConstructorOptions } from 'electron'
 import { join } from 'node:path'
 import { SIMULATED_PORT, type EngineInfo } from '../shared/api'
@@ -14,9 +15,8 @@ import { keysFor, type ActionId } from '../shared/shortcuts'
 
 export const VIDEO_EXTENSIONS = ['mp4', 'mkv', 'm4v', 'mov', 'webm', 'avi', 'wmv', 'ts']
 
-// Development: GALAXY_USER_DATA=/some/folder keeps settings, library and thumbnails apart
-// from the real ones. Must run before anything reads userData.
-if (!app.isPackaged && process.env['GALAXY_USER_DATA']) app.setPath('userData', process.env['GALAXY_USER_DATA'])
+// Packaged, the icon is the app's own; started from the terminal it would be Electron's.
+if (!app.isPackaged) void app.whenReady().then(() => app.dock?.setIcon(join(app.getAppPath(), 'build/icon.png')))
 
 let mainWindow: BrowserWindow | null = null
 /** A file opened before the window was ready (Finder "Open With", Dock drop). */
@@ -28,7 +28,7 @@ function createWindow(): void {
     height: 930,
     minWidth: 960,
     minHeight: 600,
-    title: 'Galaxy Player',
+    title: 'Galaxis Funscriptor',
     // Transparent so the video view underneath the page shows through the video area.
     // The page paints everything else (see .video in styles.css).
     backgroundColor: '#00000000',
@@ -242,7 +242,7 @@ app.on('open-file', (e, path) => {
 })
 
 app.whenReady().then(() => {
-  log.info(`Galaxy Player ${app.getVersion()} starting on ${process.platform} ${process.arch}`)
+  log.info(`Galaxis Funscriptor ${app.getVersion()} starting on ${process.platform} ${process.arch}`)
   registerSettings(() => mainWindow, buildMenu)
   buildMenu()
   registerEstopShortcut()

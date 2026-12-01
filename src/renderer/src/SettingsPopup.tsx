@@ -4,6 +4,7 @@ import { actionLabel, clash, DEFAULT_KEYS, keyId, keysFor, pretty, reserved, SHO
 import { Info } from './Info'
 import { Switch } from './Fields'
 import { BY_LABEL } from '../../shared/help'
+import { Logo } from './Logo'
 import { Icon } from './Icon'
 import { Segmented } from './LibraryPanel'
 import { Slider } from './Slider'
@@ -87,7 +88,7 @@ function General({ s }: { s: Settings }) {
         <span className="card-title">Parts of the program</span>
         <Switch checked={s.ui.library} onChange={(library) => set({ library })} label="Library" note="in development" />
         <Switch checked={s.ui.studio} onChange={(studio) => set({ studio })} label="Studio" note="track motion, generate and edit scripts" />
-        <span className="set-hint">Studio off: Galaxy Player is a script player only. Nothing is deleted; your tracking and scripts are there again when you switch it on.</span>
+        <span className="set-hint">Studio off: Galaxis is a script player only. Nothing is deleted; your tracking and scripts are there again when you switch it on.</span>
       </section>
       <Row label="When it starts" hint={s.ui.start === 'last' ? 'The last video, paused where you left it. Nothing moves until you press play.' : undefined}>
         <Segmented
@@ -379,7 +380,10 @@ function About() {
   const api = window.galaxy.settings
   return (
     <>
-      <p className="about-name">Galaxy Player {a?.version}</p>
+      <p className="about-name">
+        <Logo size={40} />
+        Galaxis Funscriptor {a?.version}
+      </p>
       <dl className="facts">
         <dt>Engine</dt>
         <dd>{a && `${a.engine} · ${a.mpv}`}</dd>

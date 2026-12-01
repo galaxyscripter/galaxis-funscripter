@@ -5,7 +5,7 @@ import type { DeviceSettings, PlaybackSettings, Settings, UiSettings } from '../
 import { log } from './log'
 import { cleanDevice, defaultDevice, migrateDevice, type OldDevice } from './model'
 
-/** Settings file: Mac ~/Library/Application Support/Galaxy Player/settings.json */
+/** Settings file: Mac ~/Library/Application Support/Galaxis Funscriptor/settings.json */
 const file = (): string => join(app.getPath('userData'), 'settings.json')
 
 export const DEFAULT_UI: UiSettings = {

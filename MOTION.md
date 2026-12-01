@@ -1,4 +1,4 @@
-# Galaxy Player — motion language
+# Galaxis Funscriptor — motion language
 
 The values are `motion.css`; the boards and the app
 use that same file. What things look like is DESIGN.md.

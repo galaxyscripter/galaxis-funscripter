@@ -1,4 +1,4 @@
-//! Galaxy Player engine logic. Pure Rust, no Node or Electron dependencies, so it can be
+//! Galaxis Funscriptor engine logic. Pure Rust, no Node or Electron dependencies, so it can be
 //! tested on its own with `cargo test`. The `node` crate exposes it to Electron.
 
 pub mod clock;

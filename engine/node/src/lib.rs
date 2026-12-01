@@ -1,4 +1,4 @@
-//! Galaxy Player engine, loaded into Electron as a native Node module (NAPI-RS).
+//! Galaxis Funscriptor engine, loaded into Electron as a native Node module (NAPI-RS).
 //!
 //! Exposes: the engine version, script loading/lookup, TCode formatting, a simulated
 //! device, and (Phase 1) embedded video playback.

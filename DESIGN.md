@@ -1,4 +1,4 @@
-# Galaxy Player — design language
+# Galaxis Funscriptor — design language
 
 Drawn on boards (dark and light, every element in every state).
 The values are `galaxy.css`; the boards and the app use that same file, so they can't drift apart. Change the board, then

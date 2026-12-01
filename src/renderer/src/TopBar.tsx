@@ -34,7 +34,7 @@ export function TopBar({ tabs, mode, onMode, studioReady, deviceOpen, status, st
   const state = status?.device ? 'connected' : status?.connecting ? 'connecting' : 'not connected'
   return (
     <header className="titlebar">
-      <span className="titlebar-name">Galaxy Player</span>
+      <span className="titlebar-name">Galaxis</span>
       {tabs.studio && <TrackProgress studio={studio} mode={mode} onOpen={() => onMode('studio')} />}
       <nav className="titlebar-nav" aria-label="Main">
         {(tabs.library || tabs.studio) && (
