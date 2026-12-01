@@ -1,0 +1,27 @@
+[package]
+name = "galaxy-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Galaxy Player engine bridge for Electron (NAPI-RS)"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+galaxy-core = { path = "../core" }
+napi = { version = "2", default-features = false, features = ["napi6"] }
+napi-derive = "2"
+libloading = "0.8"
+
+[build-dependencies]
+napi-build = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSGeometry"] }
+objc2-app-kit = { version = "0.3", features = ["NSView", "NSResponder", "NSGraphics", "NSWindow", "objc2-quartz-core"] }
+objc2-quartz-core = { version = "0.3", features = ["CALayer", "CAOpenGLLayer", "CATransaction", "objc2-open-gl", "objc2-core-video", "objc2-core-foundation"] }
+objc2-open-gl = { version = "0.3", default-features = false, features = ["std", "CGLTypes", "CGLCurrent"] }
+objc2-core-video = { version = "0.3", default-features = false, features = ["std", "CVBase"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFDate"] }

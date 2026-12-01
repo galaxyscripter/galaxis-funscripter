@@ -1,0 +1,105 @@
+/* Galaxy Player: how things move. The app and the boards use this same file. See MOTION.md. */
+.g { --k: 1; --move: 1; --fast: calc(160ms * var(--k)); --menu: calc(240ms * var(--k)); --norm: calc(320ms * var(--k)); --slow: calc(460ms * var(--k)); --long: calc(800ms * var(--k)); --out: calc(140ms * var(--k));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); --glide: cubic-bezier(0.6, 0, 0.1, 1); --soft: cubic-bezier(0.3, 0, 0.3, 1); --leave: cubic-bezier(0.5, 0, 0.8, 0.4); }
+.g.slowed { --k: 5; }
+.g.still { --move: 0; --menu: calc(120ms * var(--k)); --norm: calc(120ms * var(--k)); --slow: calc(120ms * var(--k)); --long: calc(120ms * var(--k)); }
+
+/* 1. Answer: hover, press, on and off. */
+.g .g-btn, .g .g-chip, .g .g-icon, .g .g-item, .g .g-tool, .g .g-select, .g .g-part, .g .g-pt, .g .g-status, .g .g-info, .g .g-link, .g .g-step, .g .w-corner,
+.g .g-seg > *, .g .g-tabs > *, .g .g-mode > *, .g .g-steps > *, .g .g-steps > * > i { transition: background-color var(--fast) var(--soft), color var(--fast) var(--soft), box-shadow var(--fast) var(--soft); }
+.g .g-btn:active:not(.off), .g .g-chip:active, .g .g-part:active, .g .g-pt:active, .g .g-icon:active, .g .g-tool:active { transition-duration: 0ms; scale: calc(1 - 0.02 * var(--move)); }
+.g .g-btn, .g .g-chip, .g .g-part, .g .g-pt, .g .g-icon, .g .g-tool { transition: background-color var(--fast) var(--soft), color var(--fast) var(--soft), box-shadow var(--fast) var(--soft), scale var(--norm) var(--ease); }
+.g .g-switch > i { transition: background-color var(--norm) var(--glide); }
+.g .g-switch > i::after { transition: left var(--norm) var(--glide); }
+.g.still .g-switch > i::after { transition: none; }
+.g .m-tick { animation: m-tick var(--norm) var(--ease); }
+@keyframes m-tick { from { opacity: 0; scale: calc(1 - 0.5 * var(--move)); } }
+
+/* 2. Choose: what is chosen slides to the new place (a .mv inside the group, placed with --x and --r). */
+/* The edge in front goes first, the one behind follows: the piece stretches a little on its way. */
+.g .mv { position: absolute; left: var(--x); right: var(--r); pointer-events: none; transition: left var(--dl, var(--norm)) var(--glide), right var(--dr, var(--norm)) var(--glide); }
+.g.still .mv { transition: none; }
+.g .moves { position: relative; }
+.g .moves > * { position: relative; }
+.g .g-seg.moves > .on, .g .g-mode.moves > .on { background: none; box-shadow: none; }
+.g .g-tabs.moves > .on, .g .g-steps.moves > .on { border-color: transparent; }
+.g .moves > .mv { position: absolute; }
+.g .g-seg > .mv, .g .g-mode > .mv { top: 4px; height: 24px; flex: none; padding: 0; border-radius: var(--r-control); background-color: var(--chosen); background-image: var(--paper); background-size: 256px 256px; box-shadow: var(--sh-raised); }
+.g .g-mode > .mv { background: var(--accent); }
+.g .g-tabs > .mv, .g .g-steps > .mv { bottom: 0; height: 2px; background: var(--accent); border: 0; margin: 0; }
+.g .g-tabs > .mv { bottom: -1px; }
+
+/* 3. Open: comes a little way out of what opened it. Leaving only fades. */
+.g [data-id]:not(.open):not(.gone) { display: none; }
+.g .m-down { animation: m-down var(--menu) var(--ease); transform-origin: top center; }
+.g .m-up { animation: m-up var(--menu) var(--ease); transform-origin: bottom center; }
+.g .m-pop { animation: m-pop var(--norm) var(--ease); }
+.g .m-left { animation: m-left var(--slow) var(--ease); }
+.g .m-right { animation: m-right var(--slow) var(--ease); }
+.g .m-fade { animation: m-fade var(--norm) var(--soft); }
+.g .m-grow { animation: m-grow var(--norm) var(--ease); }
+.g .gone { animation: m-gone var(--out) var(--leave) both; pointer-events: none; }
+@keyframes m-down { from { opacity: 0; translate: 0 calc(-8px * var(--move)); scale: 1 calc(1 - 0.03 * var(--move)); } }
+@keyframes m-up { from { opacity: 0; translate: 0 calc(8px * var(--move)); scale: 1 calc(1 - 0.03 * var(--move)); } }
+@keyframes m-pop { from { opacity: 0; translate: 0 calc(16px * var(--move)); scale: calc(1 - 0.015 * var(--move)); } }
+@keyframes m-left { from { opacity: 0; translate: calc(-40px * var(--move)) 0; } }
+@keyframes m-right { from { opacity: 0; translate: calc(40px * var(--move)) 0; } }
+@keyframes m-fade { from { opacity: 0; } }
+@keyframes m-grow { from { opacity: 0; scale: calc(1 - 0.1 * var(--move)); } }
+@keyframes m-gone { to { opacity: 0; } }
+
+/* 4. Change: the next page of the same place comes from the side it lies on. */
+.g .m-next { animation: m-next var(--norm) var(--ease); }
+/* In a panel the groups follow each other, 30 ms apart; head and foot don't move. */
+.g .m-next:has(.w-mid) { animation: none; }
+.g .m-prev:has(.w-mid) { animation: none; }
+.g .m-next .w-mid > *:not(.g-scroll) { animation: m-next var(--slow) var(--ease) both; animation-delay: calc(min(var(--i, 0), 5) * 30ms * var(--k) * var(--move)); }
+.g .m-prev .w-mid > *:not(.g-scroll) { animation: m-prev var(--slow) var(--ease) both; animation-delay: calc(min(var(--i, 0), 5) * 30ms * var(--k) * var(--move)); }
+.g .w-mid > :nth-child(2) { --i: 1; }
+.g .w-mid > :nth-child(3) { --i: 2; }
+.g .w-mid > :nth-child(4) { --i: 3; }
+.g .w-mid > :nth-child(5) { --i: 4; }
+.g .w-mid > :nth-child(6) { --i: 5; }
+.g .m-prev { animation: m-prev var(--norm) var(--ease); }
+@keyframes m-next { from { opacity: 0; translate: calc(20px * var(--move)) 0; } }
+@keyframes m-prev { from { opacity: 0; translate: calc(-20px * var(--move)) 0; } }
+.g .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--slow) var(--glide); }
+.g .fold > * { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--slow) var(--soft); }
+.g .unfold > .fold { grid-template-rows: 1fr; }
+.g .unfold > .fold > * { opacity: 1; }
+.g.still .fold { transition: none; }
+.g .turns svg { transition: rotate var(--slow) var(--glide); }
+.g .unfold .turns svg { rotate: 90deg; }
+.g.still .turns svg { transition: none; }
+
+/* 5. Work: while something is being done. */
+.g .g-progress > i { transition: width calc(250ms * var(--k)) linear; }
+.g .m-spin { animation: m-spin calc(900ms * var(--k)) linear infinite; }
+.g .m-pulse { animation: m-pulse calc(1600ms * var(--k)) ease-in-out infinite; }
+.g .g-skel { background-size: 300% 100%; animation: m-shimmer calc(1600ms * var(--k)) linear infinite; }
+.g.still .m-spin, .g.still .m-pulse, .g.still .g-skel { animation: none; }
+@keyframes m-spin { to { rotate: 360deg; } }
+@keyframes m-pulse { 50% { opacity: 0.4; } }
+@keyframes m-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* 6. Result: something new is there. */
+.g .m-draw { animation: m-draw var(--long) var(--glide); }
+/* Its edge is soft, like ink running along the line. */
+.g .m-draw { mask: linear-gradient(90deg, #000 45%, #0000 55%) 0 0 / 222% 100% no-repeat; }
+@keyframes m-draw { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+.g.still .m-draw { mask: none; }
+.g.still .m-draw { animation-name: m-fade; }
+.g .m-flash { animation: m-flash var(--long) var(--soft); }
+@keyframes m-flash { 0%, 35% { box-shadow: 0 0 0 2px var(--accent); } }
+
+/* Pages of one place, and the side panel. */
+.g [data-page]:not(.open) { display: none; }
+.g .fillpg > .pg { height: 100%; }
+.g .cut > .pg { animation: none; }
+.g [data-side].shut .sidepart { display: none; }
+/* Closing: the picture has its new size at once, behind the panel; the panel glides off over it. */
+.g [data-side].shutting .sidepart { display: flex; z-index: 3; animation: m-shut var(--slow) var(--glide) both; pointer-events: none; }
+@keyframes m-shut { to { translate: calc(100% * var(--move)) 0; opacity: 0.6; } }
+.g.still [data-side].shutting .sidepart { animation: m-gone var(--out) var(--leave) both; }
+.g [data-side].shut > .pic { width: calc(100% - 20px) !important; }
+.g .run { display: block; }
