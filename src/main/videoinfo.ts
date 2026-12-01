@@ -1,3 +1,4 @@
+import { ffprobe } from './media'
 import { app, ipcMain } from 'electron'
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
@@ -53,7 +54,7 @@ export function notePlay(path: string): void {
 const norm = (p: string): string => p.normalize('NFC').toLowerCase()
 
 function probe(path: string): Promise<{ fps: number; video: string; audio: string; width: number; height: number }> {
-  const tool = ['/opt/homebrew/bin/ffprobe', '/usr/local/bin/ffprobe'].find(existsSync) ?? 'ffprobe'
+  const tool = ffprobe()
   return new Promise((done) => {
     execFile(tool, ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,avg_frame_rate,channels', '-of', 'json', path], { timeout: 8000 }, (e, out) => {
       const none = { fps: 0, video: '', audio: '', width: 0, height: 0 }

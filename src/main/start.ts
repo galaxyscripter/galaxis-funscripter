@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { join } from 'node:path'
 import { bring } from './bring'
+import { useOwnMedia } from './media'
 
 // Imported before anything else: the first thing that happens.
 // Development: GALAXY_USER_DATA=/some/folder keeps settings, library and thumbnails apart from the real ones.
@@ -15,3 +16,5 @@ else if (app.getPath('userData') === join(app.getPath('appData'), app.getName())
     app.exit(1)
   }
 }
+
+useOwnMedia()

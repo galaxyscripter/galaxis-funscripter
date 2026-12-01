@@ -698,7 +698,7 @@ function VideoArea({ videoRef, player, scripts, device, info, engineError, vr, v
               <p className="empty-title">Video can't play</p>
               <p className="status-quiet">{player.unavailable}</p>
               <p className="status-quiet">
-                Install it with <code>brew install mpv</code>, then restart the app.
+                Please unpack the app again from its zip.
               </p>
             </>
           ) : player.error ? (

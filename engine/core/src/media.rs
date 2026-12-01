@@ -15,6 +15,10 @@ pub fn tool(tool: &str) -> PathBuf {
     };
     let mut dirs: Vec<PathBuf> = Vec::new();
     if let Ok(d) = std::env::var("GALAXY_FFMPEG_DIR") {
+        // The app's own and no other.
+        if std::env::var("GALAXY_MEDIA_ONLY").is_ok() {
+            return PathBuf::from(d).join(&exe);
+        }
         dirs.push(d.into());
     }
     dirs.push("/opt/homebrew/bin".into());

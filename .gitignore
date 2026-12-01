@@ -5,3 +5,4 @@ engine/target/
 engine/node/*.node
 .DS_Store
 *.log
+engine/media/

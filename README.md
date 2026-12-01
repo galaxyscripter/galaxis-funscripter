@@ -33,11 +33,10 @@ You use it at your own risk; there is no warranty of any kind.
 
 ## Install
 
-You need a Mac with Apple silicon, macOS 13 or newer, and [Homebrew](https://brew.sh).
+You need a Mac with Apple silicon and macOS 13 or newer. Nothing else has to be installed.
 
-1. `brew install mpv ffmpeg` (Galaxis Funscripter uses mpv to play and ffmpeg for pictures and tracking; it doesn't contain them)
-2. Download the zip from Releases and unpack it. Move Galaxis Funscripter into Applications.
-3. It isn't signed with an Apple account, so macOS refuses it the first time: open it once, then System Settings > Privacy & Security >
+1. Download the zip from Releases and unpack it. Move Galaxis Funscripter into Applications.
+2. It isn't signed with an Apple account, so macOS refuses it the first time: open it once, then System Settings > Privacy & Security >
    Open Anyway.
 
 No device? Device > Connection > Use simulated SR6 tries everything without one.

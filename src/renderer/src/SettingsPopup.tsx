@@ -428,14 +428,15 @@ function About() {
         </button>
       </div>
       <p className="hint">
-        Uses mpv and FFmpeg (LGPL/GPL).{' '}
+        Contains mpv and FFmpeg (LGPL).{' '}
         <button className="link" onClick={() => setLicences((v) => !v)}>
           Licences
         </button>
       </p>
       {licences && (
         <p className="hint">
-          mpv: GPL-2.0-or-later / LGPL-2.1-or-later, mpv.io. FFmpeg: LGPL-2.1-or-later / GPL-2.0-or-later, ffmpeg.org. Electron and React: MIT. SQLite:
+          mpv, FFmpeg, libplacebo and fribidi: LGPL-2.1-or-later, each a file of its own that you may replace; their source is where you got this
+          app. libass, FreeType, HarfBuzz, dav1d: ISC, FTL, MIT, BSD. Electron and React: MIT. SQLite:
           public domain. Kode Mono and Nunito Sans: SIL Open Font License 1.1.
         </p>
       )}

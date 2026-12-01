@@ -13,6 +13,8 @@ const dist = join(root, 'dist')
 const app = join(dist, `${NAME}.app`)
 const engine = readdirSync(join(root, 'engine/node')).filter((f) => f.endsWith(`darwin-${process.arch}.node`))
 if (process.platform !== 'darwin') throw new Error('only on a Mac')
+const media = join(root, 'engine/media')
+if (!existsSync(join(media, 'libmpv.2.dylib'))) throw new Error('engine/media is missing: see scripts/build-media.sh')
 if (!engine.length || !existsSync(join(root, 'out/main/index.js'))) throw new Error('run "npm run build" first')
 
 const run = (cmd, ...args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'inherit'] })
@@ -52,6 +54,8 @@ writeFileSync(join(to, 'package.json'), JSON.stringify({ name: pkg.name, product
 cpSync(join(root, 'out'), join(to, 'out'), { recursive: true })
 for (const f of ['index.js', 'package.json', ...engine]) cpSync(join(root, 'engine/node', f), join(to, 'engine/node', f))
 for (const f of ['LICENSE', 'THIRD_PARTY.md']) if (existsSync(join(root, f))) cpSync(join(root, f), join(res, f))
+mkdirSync(join(res, 'media'))
+for (const f of readdirSync(media)) if (f !== 'licences') cpSync(join(media, f), join(res, 'media', f))
 // Their licences go with what is contained.
 const lic = join(res, 'Licences')
 mkdirSync(lic)
@@ -59,6 +63,7 @@ const texts = (dir, name) => {
   if (!existsSync(dir)) return
   for (const f of readdirSync(dir)) if (/^(licen[cs]e|copying|notice|unlicense)/i.test(f)) cpSync(join(dir, f), join(lic, `${name} ${f}`), { recursive: true })
 }
+for (const f of readdirSync(join(media, 'licences'))) cpSync(join(media, 'licences', f), join(lic, f))
 for (const f of ['LICENSE', 'LICENSES.chromium.html']) cpSync(join(root, 'node_modules/electron/dist', f), join(lic, `Electron ${f}`))
 for (const n of [...Object.keys(pkg.dependencies ?? {}), 'react', 'react-dom', 'scheduler', 'zustand']) texts(join(root, 'node_modules', n), n.replace(/[/@]/g, '-'))
 for (const n of existsSync(join(root, 'node_modules/@fontsource')) ? readdirSync(join(root, 'node_modules/@fontsource')) : []) texts(join(root, 'node_modules/@fontsource', n), n)

@@ -112,6 +112,10 @@ static API: OnceLock<Result<Api, String>> = OnceLock::new();
 fn candidates() -> Vec<String> {
     let mut v = Vec::new();
     if let Ok(p) = std::env::var("GALAXY_LIBMPV") {
+        // The app's own and no other.
+        if std::env::var("GALAXY_MEDIA_ONLY").is_ok() {
+            return vec![p];
+        }
         v.push(p);
     }
     if cfg!(target_os = "macos") {
