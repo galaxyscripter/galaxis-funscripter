@@ -1,7 +1,7 @@
 // Builds the Rust engine. Finds Rust even when it isn't on this Terminal's PATH
 // (rustup's ~/.cargo/bin or Homebrew's rustup), and installs a toolchain if rustup has none.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { delimiter, join } from 'node:path'
 
@@ -44,4 +44,12 @@ for (const [cmd, args] of [
 ]) {
   const r = run(cmd, args, { cwd })
   if (r.status !== 0) process.exit(r.status ?? 1)
+}
+
+// On a Mac the file also carries the folder it was made in as its name, and with it whose computer that is.
+if (process.platform === 'darwin') {
+  for (const f of readdirSync(cwd).filter((f) => f.endsWith('.node'))) {
+    execFileSync('install_name_tool', ['-id', `@rpath/${f}`, join(cwd, f)], { stdio: 'ignore' })
+    execFileSync('codesign', ['--force', '--sign', '-', join(cwd, f)], { stdio: 'ignore' })
+  }
 }

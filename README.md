@@ -35,9 +35,11 @@ You use it at your own risk; there is no warranty of any kind.
 
 You need a Mac with Apple silicon and macOS 13 or newer. Nothing else has to be installed.
 
-1. Download the zip from Releases and unpack it. Move Galaxis Funscripter into Applications.
-2. It isn't signed with an Apple account, so macOS refuses it the first time: open it once, then System Settings > Privacy & Security >
-   Open Anyway.
+1. Download the installer (`.pkg`) from Releases and open it. It isn't signed with an Apple account, so macOS refuses it the first time: then
+   System Settings > Privacy & Security > Open Anyway, and open it again.
+2. Follow it. "Install for me only" needs no password.
+
+Rather without an installer? The zip has the same app: unpack it, move it to Applications, and allow it the same way.
 
 No device? Device > Connection > Use simulated SR6 tries everything without one.
 

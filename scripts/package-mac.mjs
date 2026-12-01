@@ -2,7 +2,7 @@
 // The app is signed ad hoc only (no Apple account), so testers have to allow it once: see README.md.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { userInfo } from 'node:os'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
@@ -69,16 +69,15 @@ for (const n of [...Object.keys(pkg.dependencies ?? {}), 'react', 'react-dom', '
 for (const n of existsSync(join(root, 'node_modules/@fontsource')) ? readdirSync(join(root, 'node_modules/@fontsource')) : []) texts(join(root, 'node_modules/@fontsource', n), n)
 const meta = JSON.parse(execFileSync('cargo', ['metadata', '--format-version', '1', '--offline', '--manifest-path', join(root, 'engine/Cargo.toml')], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, PATH: `${process.env.HOME}/.cargo/bin:/opt/homebrew/opt/rustup/bin:${process.env.PATH}` } }))
 for (const c of meta.packages) if (c.source) texts(join(c.manifest_path, '..'), c.name)
-// Nothing personal in it: whoever packages it, their home folder's name mustn't be inside.
-const home = Buffer.from(homedir())
-for (const f of readdirSync(to, { recursive: true, withFileTypes: true })) {
-  if (f.isFile() && readFileSync(join(f.parentPath, f.name)).includes(home)) throw new Error(`your home folder's name is in ${f.name}: build the engine again`)
-}
 const icon = join(root, 'build/icon.icns')
 if (existsSync(icon)) cpSync(icon, join(res, 'electron.icns'))
 
 run('codesign', '--force', '--deep', '--sign', '-', app)
 run('codesign', '--verify', '--deep', '--strict', app)
+// Nothing personal in it: the name of whoever packages it mustn't be in any file.
+for (const f of readdirSync(app, { recursive: true, withFileTypes: true })) {
+  if (f.isFile() && readFileSync(join(f.parentPath, f.name)).includes(userInfo().username)) throw new Error(`your user name is in ${f.name}`)
+}
 const zip = join(dist, `Galaxis-Funscripter-${pkg.version}-mac-${process.arch}.zip`)
 rmSync(zip, { force: true })
 run('ditto', '-c', '-k', '--keepParent', app, zip)
