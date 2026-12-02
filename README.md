@@ -35,11 +35,13 @@ You use it at your own risk; there is no warranty of any kind.
 
 You need a Mac with Apple silicon and macOS 13 or newer. Nothing else has to be installed.
 
-1. Download the installer (`.pkg`) from Releases and open it. It isn't signed with an Apple account, so macOS refuses it the first time: then
-   System Settings > Privacy & Security > Open Anyway, and open it again.
-2. Follow it. "Install for me only" needs no password.
+Download one of the two from Releases; the app is the same:
 
-Rather without an installer? The zip has the same app: unpack it, move it to Applications, and allow it the same way.
+- **The installer (`.pkg`)** shows the safety points and the beta agreement first. "Install for me only" needs no password.
+- **The disk image (`.dmg`)**: open it and drag the app onto Applications.
+
+Neither is signed with an Apple account, so macOS refuses it the first time: System Settings > Privacy & Security > Open Anyway, then open it
+again.
 
 No device? Device > Connection > Use simulated SR6 tries everything without one.
 

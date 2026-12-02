@@ -1,8 +1,8 @@
-// Makes "Galaxis Funscripter.app" and a zip of it in dist/, from the Electron that is already installed. Nothing is downloaded.
+// Makes "Galaxis Funscripter.app" in dist/, from the Electron that is already installed. Nothing is downloaded.
 // The app is signed ad hoc only (no Apple account), so testers have to allow it once: see README.md.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
-import { userInfo } from 'node:os'
+import { personal } from './personal.mjs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
@@ -74,12 +74,10 @@ if (existsSync(icon)) cpSync(icon, join(res, 'electron.icns'))
 
 run('codesign', '--force', '--deep', '--sign', '-', app)
 run('codesign', '--verify', '--deep', '--strict', app)
-// Nothing personal in it: the name of whoever packages it mustn't be in any file.
+// Nothing personal in it: the names of whoever packages it, or of their computer, mustn't be in any file.
+const names = personal()
 for (const f of readdirSync(app, { recursive: true, withFileTypes: true })) {
-  if (f.isFile() && readFileSync(join(f.parentPath, f.name)).includes(userInfo().username)) throw new Error(`your user name is in ${f.name}`)
+  const data = f.isFile() && readFileSync(join(f.parentPath, f.name))
+  if (data && names.some((n) => data.includes(n))) throw new Error(`a name of yours or of this computer is in ${f.name}`)
 }
-const zip = join(dist, `Galaxis-Funscripter-${pkg.version}-mac-${process.arch}.zip`)
-rmSync(zip, { force: true })
-run('ditto', '-c', '-k', '--keepParent', app, zip)
 console.log(app)
-console.log(zip)

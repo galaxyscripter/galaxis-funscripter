@@ -12,7 +12,7 @@
     "dev": "npm run engine && electron-vite dev",
     "build": "npm run engine && electron-vite build",
     "start": "electron-vite preview",
-    "package": "npm run build && node scripts/package-mac.mjs && node scripts/package-mac-installer.mjs",
+    "package": "npm run build && node scripts/package-mac.mjs && node scripts/package-mac-installer.mjs && node scripts/package-mac-dmg.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run --passWithNoTests && npm run engine:test"
   },

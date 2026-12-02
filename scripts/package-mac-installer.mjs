@@ -2,7 +2,8 @@
 // The pages are in installer/, for every system.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir, userInfo } from 'node:os'
+import { tmpdir } from 'node:os'
+import { personal } from './personal.mjs'
 import { join } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
@@ -70,15 +71,18 @@ try {
   // Nobody's name in it.
   const open = join(dir, 'open')
   run('pkgutil', '--expand-full', out, open)
-  const me = userInfo().username
-  if (run('xar', '--dump-toc=-', '-f', out).includes(me)) throw new Error('your user name is in the table of contents')
+  const names = personal()
+  const toc = run('xar', '--dump-toc=-', '-f', out)
+  if (names.some((n) => toc.includes(n))) throw new Error('a name of yours or of this computer is in the table of contents')
   if (run('lsbom', join(open, 'app.pkg/Bom')).includes('/._')) throw new Error('extended attributes have become files')
-  try {
-    console.error(execFileSync('grep', ['-rlai', me, open], { encoding: 'utf8' }))
-    rmSync(out)
-    throw new Error('your user name is inside')
-  } catch (e) {
-    if (e.status !== 1) throw e
+  for (const n of names) {
+    try {
+      console.error(execFileSync('grep', ['-rlaiF', n, open], { encoding: 'utf8' }))
+      rmSync(out)
+      throw new Error('a name of yours or of this computer is inside')
+    } catch (e) {
+      if (e.status !== 1) throw e
+    }
   }
   console.log(out)
 } finally {
