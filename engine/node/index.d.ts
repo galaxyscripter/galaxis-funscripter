@@ -577,6 +577,8 @@ export declare class VideoPlayer {
   seekBy(seconds: number): void
   setVolume(volume: number): void
   setMuted(muted: boolean): void
+  /** TEMPORARY (measuring): a number mpv reports. */
+  probe(name: string): number | null
   /** Sets an mpv property (as text). Runs on the player thread like every other command. */
   setProperty(name: string, value: string): void
   stop(): void
