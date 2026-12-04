@@ -10,6 +10,6 @@ rmSync(to, { recursive: true, force: true })
 mkdirSync(to, { recursive: true })
 writeFileSync(
   join(to, 'README.md'),
-  `# Galaxis Funscripter has moved\n\nIt is now free and open source (GNU GPL v3). The source, downloads and issues are at\n**[${home.replace('https://', '')}](${home})**.\n\nThe beta release below stays here for now; new versions come out there.\n`
+  `# Galaxis Funscripter has moved\n\nIt is now free and open source (GNU GPL v3). The source, downloads and issues are at\n**[${home.replace('https://', '')}](${home})**.\n\nDownloads will be published there too.\n`
 )
 console.log(to)
