@@ -1,4 +1,4 @@
-// Makes a disk image (.dmg) in dist/: the app, a link to Applications and the beta agreement, in a window of its own. Its layout is
+// Makes a disk image (.dmg) in dist/: the app, a link to Applications and the licence, in a window of its own. Its layout is
 // written by scripts/dsstore.py, not by Finder, whose files can name the user or the computer. No background picture: Finder only
 // finds one by a bookmark, and bookmarks carry the computer's name. Nothing is downloaded or installed.
 import { execFileSync } from 'node:child_process'
@@ -13,7 +13,7 @@ const app = join(root, 'dist', `${NAME}.app`)
 if (!existsSync(app)) throw new Error('run "npm run package" first')
 const env = { ...process.env, COPYFILE_DISABLE: '1' }
 const run = (cmd, ...args) => execFileSync(cmd, args, { encoding: 'utf8', env, stdio: ['ignore', 'pipe', 'inherit'] })
-const AGREEMENT = 'Beta agreement.txt'
+const AGREEMENT = 'Licence (GPL-3.0).txt'
 // Where things lie in the window (points).
 const SIZE = [640, 420]
 const ITEMS = { [`${NAME}.app`]: [180, 205], Applications: [460, 205], [AGREEMENT]: [320, 330] }

@@ -1,16 +1,16 @@
 <!--
 Draft post for EroScripts. Everything between these marks is a note for you and won't show if you leave it out.
 1. The pictures load from the public repository on GitHub; EroScripts copies them when you post.
-2. When the beta is out, add a download line at the top: https://github.com/galaxyscripter/galaxis-funscripter-beta/releases
+2. When the beta is out, add a download line at the top: https://github.com/galaxyscripter/galaxis-funscripter/releases
 3. The picture at the top (docs/hero.png) is only online once it is pushed to the public repository; until then, upload it into the post
    yourself and keep the line it makes instead of the first image line.
 -->
 
 # Coming soon: Galaxis Funscripter, a multi-axis player and a studio for making multi-axis scripts
 
-![Galaxis Funscripter: a multi-axis funscript player, and a studio that makes multi-axis scripts](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/hero.png)
+![Galaxis Funscripter: a multi-axis funscript player, and a studio that makes multi-axis scripts](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/hero.png)
 
-**A free beta for the Mac (Apple silicon) is coming soon.** Follow it on **[GitHub](https://github.com/galaxyscripter/galaxis-funscripter-beta)** to hear when it's out.
+**A free beta for the Mac (Apple silicon) is coming soon.** Follow it on **[GitHub](https://github.com/galaxyscripter/galaxis-funscripter)** to hear when it's out.
 
 ## Why I made it
 
@@ -89,7 +89,7 @@ mouth, hands and shaft can be seen. Contact out of the picture, or scenes from f
 
 ### Library (in development)
 
-![Library](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/library.png)
+![Library](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/library.png)
 
 The library is where you'll organise, tag and sort your videos and scripts. In this beta it's a simple sidebar: add your folders, and
 search, filter and sort what's in them, with a small heatmap on every video. A full-screen library is in development, where the more
@@ -97,7 +97,7 @@ detailed organisation will go.
 
 ### Play
 
-![Play](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/play.png)
+![Play](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/play.png)
 
 **Presets for every mood.** Ten feel presets sit on the number keys, so you can change the intensity on the fly: more movement when
 you want it, or hold back and edge. Ten smoothing presets (⇧1 to ⇧0) change how soft or sharp the motion is. Switching blends over half
@@ -107,14 +107,14 @@ a second, so the device never jumps.
 your liking: take out jerkiness with smoothing, change the intensity and the range per axis, shift the timing, or fill gaps where an
 axis has none. It's saved with that video as a version of its script, so the original file is never touched.
 
-![Device](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/device.png)
+![Device](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/device.png)
 
 The device card holds the connection, the presets and the safety limits. Its graph shows the script, what you asked for, and what the
 SR6 will actually do.
 
 ### Studio
 
-![How Studio makes a script](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/studio-workflow.png)
+![How Studio makes a script](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/studio-workflow.png)
 
 - **Sections:** split the video by the action, then each section into camera views. Each view gets its own tracking run.
 - **Track:** follow the body parts (mouth or head, hands, stomach, base and tip) in each section and view. You place a part at a few
@@ -129,11 +129,11 @@ SR6 will actually do.
   contact out of the picture. You'll edit points by hand, on top of what was tracked.
 - **Save:** give your script set a name, and save it as a version of the video or export it as funscript files.
 
-![Track](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/2-track.png)
+![Track](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/2-track.png)
 
-![Generate](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/3-generate.png)
+![Generate](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/3-generate.png)
 
-![Adjust](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter-beta/main/docs/screens/4-adjust-pairs.png)
+![Adjust](https://raw.githubusercontent.com/galaxyscripter/galaxis-funscripter/main/docs/screens/4-adjust-pairs.png)
 
 *The screens are from the design. The app follows them closely; the Editor step and the full-screen Library are still to come.*
 
@@ -145,13 +145,10 @@ SR6 will actually do.
 - **Windows and Intel Macs**
 - **Linux:** further down the line, as I don't have a Linux computer to test on
 
-## Free now, free and Pro later
+## Free and open source
 
-**The beta will be free.** Later versions will come as a **free** and a **Pro** version. I haven't decided yet what goes where; most
-likely the free version will be a simple player, with a taste of the other features.
-
-The beta will be closed source and for your own use: please don't pass it on, link here instead. The [beta
-agreement](https://github.com/galaxyscripter/galaxis-funscripter-beta/blob/main/LICENSE) has the details.
+**It's free, and the source is open** under the GNU GPL v3: use it, share it, change it, and send improvements back. The code is
+on [GitHub](https://github.com/galaxyscripter/galaxis-funscripter); issues and pull requests are welcome.
 
 ## When it comes: please read before you connect a device
 
@@ -163,6 +160,6 @@ It's a test version, and it controls a machine that touches you.
 
 ## Feedback
 
-Questions and ideas are very welcome here. Once the beta is out, reports can go here or as an [issue on GitHub](https://github.com/galaxyscripter/galaxis-funscripter-beta/issues).
+Questions and ideas are very welcome here. Once the beta is out, reports can go here or as an [issue on GitHub](https://github.com/galaxyscripter/galaxis-funscripter/issues).
 
 It will run on Macs with Apple silicon (M1 or newer) and macOS 13 or newer, with nothing else to install.

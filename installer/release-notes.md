@@ -4,7 +4,7 @@
 
 | File | |
 | --- | --- |
-| `Galaxis-Funscripter-0.1.0-beta.1-mac-arm64.pkg` | Installer: shows the safety points and the beta agreement first. "Install for me only" needs no password. |
+| `Galaxis-Funscripter-0.1.0-beta.1-mac-arm64.pkg` | Installer: shows the safety points and the licence first. "Install for me only" needs no password. |
 | `Galaxis-Funscripter-0.1.0-beta.1-mac-arm64.dmg` | Disk image: open it and drag the app onto Applications. |
 | `Galaxis-Funscripter-media-sources.zip` | Source of the mpv and FFmpeg inside the app (LGPL), and how they are built. You don't need it to use the app. |
 
@@ -36,4 +36,4 @@ It isn't signed with an Apple account, so macOS refuses it the first time: Syste
 
 Open an issue here. Settings > About > Copy diagnostics gives versions and the last log lines; read it before you post it, it contains names of your files.
 
-By using it you agree to the [beta agreement](https://github.com/galaxyscripter/galaxis-funscripter-beta/blob/main/LICENSE). Not related to OpenFunscripter, ScriptPlayer, the firm Galaxis or Samsung.
+Free and open source under the [GNU GPL v3](https://github.com/galaxyscripter/galaxis-funscripter/blob/main/LICENSE); the source is in [this repository](https://github.com/galaxyscripter/galaxis-funscripter). Not related to OpenFunscripter, ScriptPlayer, the firm Galaxis or Samsung.

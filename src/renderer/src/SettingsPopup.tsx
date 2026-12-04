@@ -428,7 +428,7 @@ function About() {
         </button>
       </div>
       <p className="hint">
-        Contains mpv and FFmpeg (LGPL).{' '}
+        Free and open source under the GNU GPL v3. Contains mpv and FFmpeg (LGPL).{' '}
         <button className="link" onClick={() => setLicences((v) => !v)}>
           Licences
         </button>

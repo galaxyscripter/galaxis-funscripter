@@ -5,7 +5,7 @@
 A funscript player for the Mac that drives an SR6 (or OSR2) over USB with multi-axis TCode v0.3, and a Studio that tracks motion in
 a video and makes multi-axis scripts from it.
 
-**This is a free test version; its source isn't published.** Later versions may be free or paid.
+**Free and open source**, under the [GNU GPL v3](LICENSE). Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Read this first:** It was developed and tried with one Mac and one SR6. Expect rough edges, and read the safety part first.
 
@@ -111,9 +111,9 @@ You use it at your own risk; there is no warranty of any kind.
 
 You need a Mac with Apple silicon and macOS 13 or newer. Nothing else has to be installed.
 
-Download one of the two from [Releases](https://github.com/galaxyscripter/galaxis-funscripter-beta/releases); the app is the same:
+Download one of the two from [Releases](https://github.com/galaxyscripter/galaxis-funscripter/releases); the app is the same:
 
-- **The installer (`.pkg`)** shows the safety points and the beta agreement first. "Install for me only" needs no password.
+- **The installer (`.pkg`)** shows the safety points and the licence first. "Install for me only" needs no password.
 - **The disk image (`.dmg`)**: open it and drag the app onto Applications.
 
 Neither is signed with an Apple account, so macOS refuses it the first time: System Settings > Privacy & Security > Open Anyway, then open it
@@ -141,5 +141,9 @@ funscripts are new files beside the video.
 
 ## Licence
 
-Free to use for yourself; please don't pass it on, point others here instead. The whole agreement is in [LICENSE](LICENSE), other
-people's software in [THIRD_PARTY.md](THIRD_PARTY.md).
+Galaxis Funscripter is free software: you can use, study, share and change it under the terms of the GNU General Public License,
+version 3 or (at your option) any later version. The full text is in [LICENSE](LICENSE). It comes without any warranty.
+
+Other people's software inside the app keeps its own licence: see [THIRD_PARTY.md](THIRD_PARTY.md).
+
+To build it yourself, see [BUILDING.md](BUILDING.md).
