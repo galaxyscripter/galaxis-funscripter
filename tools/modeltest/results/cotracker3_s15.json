@@ -1,0 +1,137 @@
+[
+ {
+  "part": "left",
+  "kept": 25,
+  "scored": 73,
+  "secs": 319,
+  "frames_run": 847,
+  "interp": 0.2328767123287671,
+  "cotracker": 0.684931506849315
+ },
+ {
+  "part": "left",
+  "kept": 50,
+  "scored": 34,
+  "secs": 158,
+  "frames_run": 192,
+  "interp": 0.47058823529411764,
+  "cotracker": 0.9117647058823529
+ },
+ {
+  "part": "left",
+  "kept": 100,
+  "scored": 13,
+  "secs": 71,
+  "frames_run": 84,
+  "interp": 0.5384615384615384,
+  "cotracker": 1.0
+ },
+ {
+  "part": "right",
+  "kept": 25,
+  "scored": 19,
+  "secs": 320,
+  "frames_run": 815,
+  "interp": 0.3684210526315789,
+  "cotracker": 0.8947368421052632
+ },
+ {
+  "part": "right",
+  "kept": 50,
+  "scored": 6,
+  "secs": 210,
+  "frames_run": 249,
+  "interp": 0.6666666666666666,
+  "cotracker": 1.0
+ },
+ {
+  "part": "right",
+  "kept": 100,
+  "scored": 1,
+  "secs": 38,
+  "frames_run": 45,
+  "interp": 0.0,
+  "cotracker": 1.0
+ },
+ {
+  "part": "tip",
+  "kept": 25,
+  "scored": 43,
+  "secs": 337,
+  "frames_run": 678,
+  "interp": 0.23255813953488372,
+  "cotracker": 0.32558139534883723
+ },
+ {
+  "part": "tip",
+  "kept": 50,
+  "scored": 18,
+  "secs": 182,
+  "frames_run": 218,
+  "interp": 0.5,
+  "cotracker": 0.4444444444444444
+ },
+ {
+  "part": "tip",
+  "kept": 100,
+  "scored": 6,
+  "secs": 206,
+  "frames_run": 316,
+  "interp": 0.5,
+  "cotracker": 0.6666666666666666
+ },
+ {
+  "part": "base",
+  "kept": 25,
+  "scored": 23,
+  "secs": 190,
+  "frames_run": 228,
+  "interp": 0.5217391304347826,
+  "cotracker": 0.34782608695652173
+ },
+ {
+  "part": "base",
+  "kept": 50,
+  "scored": 7,
+  "secs": 240,
+  "frames_run": 327,
+  "interp": 0.42857142857142855,
+  "cotracker": 0.5714285714285714
+ },
+ {
+  "part": "base",
+  "kept": 100,
+  "scored": 6,
+  "secs": 125,
+  "frames_run": 216,
+  "interp": 0.6666666666666666,
+  "cotracker": 0.5
+ },
+ {
+  "part": "head",
+  "kept": 25,
+  "scored": 48,
+  "secs": 353,
+  "frames_run": 774,
+  "interp": 0.8333333333333334,
+  "cotracker": 0.9791666666666666
+ },
+ {
+  "part": "head",
+  "kept": 50,
+  "scored": 19,
+  "secs": 181,
+  "frames_run": 209,
+  "interp": 1.0,
+  "cotracker": 1.0
+ },
+ {
+  "part": "head",
+  "kept": 100,
+  "scored": 6,
+  "secs": 161,
+  "frames_run": 181,
+  "interp": 1.0,
+  "cotracker": 1.0
+ }
+]

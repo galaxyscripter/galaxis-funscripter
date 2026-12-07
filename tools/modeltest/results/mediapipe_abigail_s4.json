@@ -1,0 +1,29 @@
+[
+ {
+  "part": "right",
+  "kept": 25,
+  "hidden": 26,
+  "found": 1.0,
+  "interp": 0.38461538461538464,
+  "mp": 1.0,
+  "mp_or_interp": 1.0
+ },
+ {
+  "part": "right",
+  "kept": 38,
+  "hidden": 13,
+  "found": 1.0,
+  "interp": 0.38461538461538464,
+  "mp": 1.0,
+  "mp_or_interp": 1.0
+ },
+ {
+  "part": "right",
+  "kept": 50,
+  "hidden": 1,
+  "found": 1.0,
+  "interp": 1.0,
+  "mp": 1.0,
+  "mp_or_interp": 1.0
+ }
+]

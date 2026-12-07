@@ -1,0 +1,47 @@
+[
+ {
+  "part": "tip",
+  "kept": 25,
+  "scored": 12,
+  "secs": 78,
+  "frames_run": 88,
+  "interp": 0.25,
+  "cotracker": 0.3333333333333333
+ },
+ {
+  "part": "tip",
+  "kept": 50,
+  "scored": 6,
+  "secs": 70,
+  "frames_run": 76,
+  "interp": 0.16666666666666666,
+  "cotracker": 0.5
+ },
+ {
+  "part": "right",
+  "kept": 25,
+  "scored": 7,
+  "secs": 113,
+  "frames_run": 126,
+  "interp": 0.2857142857142857,
+  "cotracker": 0.8571428571428571
+ },
+ {
+  "part": "right",
+  "kept": 50,
+  "scored": 1,
+  "secs": 10,
+  "frames_run": 9,
+  "interp": 1.0,
+  "cotracker": 1.0
+ },
+ {
+  "part": "base",
+  "kept": 25,
+  "scored": 4,
+  "secs": 99,
+  "frames_run": 105,
+  "interp": 0.25,
+  "cotracker": 0.25
+ }
+]
