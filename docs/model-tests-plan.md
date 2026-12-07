@@ -13,6 +13,7 @@
 ## Scoring (same as "Make tracking match my points", so numbers compare directly)
 Section 2:39 to 8:59 (801 points), then the abigail-mac video if on the Mac. Per part (head, base, tip, hands), hide points, track from the kept ones, count hidden points landing within a quarter box. Kept fractions: ~3/4, 100, 50, 25 points per part. Baseline to beat: 81% at ~3/4, 77% at 100, 56% at 25 (68% at 50); tip and base weak, head 99%. Also record: flagged "unsure" vs truly bad, seconds per video-minute.
 How each model uses the kept points: SAM 2 gets them as prompts (box or point) and propagates forward and back between neighbours; CoTracker3 gets them as query points; MediaPipe needs none (nearest landmark to the part).
+Ground truth (Tim, 2026-12-08): inaccurate parts were removed from abigail-mac; the two videos are ~90% accurate overall and Tim's points ~95-100%. So the scored hit rate has a ceiling near that: report each result also as a share of that ceiling, and treat gaps under ~3 points as noise.
 Keep rule: a model is kept per part only if it beats today's tracker by at least 3 points at the same kept count, on both videos if both run.
 
 ## Runs (order)
