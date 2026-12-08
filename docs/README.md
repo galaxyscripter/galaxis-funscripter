@@ -4,7 +4,7 @@
 |---|---|
 | Change how something looks (colour, type, spacing, elements) | `../DESIGN.md` (full), `ui-conventions.md` (short rules + pitfalls) |
 | Change how something moves | `../MOTION.md` (full), digest in `ui-conventions.md` |
-| Touch tracking / script generation | `tracking-engine.md` |
+| Touch tracking / script generation | `tracking-engine.md` (tests: `model-tests-results.md`, `base-angle-results.md`) |
 | Touch a Studio step or its UI flow | `studio-workflow.md` |
 | Build, test, move commits around | `dev-workflow.md` |
 
