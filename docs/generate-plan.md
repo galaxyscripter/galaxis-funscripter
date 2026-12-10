@@ -1,6 +1,6 @@
 # Generate + Adjust plan (Tim's structure, 2026-12-10, to approve)
 
-Mockups: canvas page **gen** (https://claude.ai/artifact/4wbEkYwFHD8TF23Cpw14uj), boards G1-G4 dark + light.
+Mockups (out of date: base boards still show views, which are gone; popouts/overlays to redo): canvas page **gen** (https://claude.ai/artifact/4wbEkYwFHD8TF23Cpw14uj), boards G1-G4 dark + light.
 Code checked: `claude/studio-models` on Tim's Mac (cc14ae8). Every explanation (card, section, control) sits behind an ⓘ.
 
 ## Jobs
@@ -10,20 +10,22 @@ Code checked: `claude/studio-models` on Tim's Mac (cc14ae8). Every explanation (
 
 ## Generate
 Scope: whole section, or one part of it (Highlight range on the timeline), per axis.
-Timeline: each axis has its own block row under Sections/Views, split like section blocks; **generated = green (axis colour),
+Timeline: each axis has its own block row under Sections (no views any more), split like section blocks; **generated = green (axis colour),
 not generated = grey**. Click a block + Generate makes just that piece.
 
-Glitch guard (trial, shown as marks on part lanes + "To look at"; Tim decides after testing): jump filter (impossible one-frame
+Glitch guard (trial, shown ONLY as highlights on the timeline lanes, no overlay cards; Tim decides after testing): jump filter (impossible one-frame
 leap that comes back), size check (box grows/shrinks > ~40 % for a few frames), flicker merge (in/out < 0.3 s), skip
 low-confidence model frames. Removed frames are filled by blending the part's movement before and after.
 
 Driver missing in a frame: blend that part's movement before and after across the gap (not a setting).
 
 **Stroke card** (switch = generate this axis)
-- **From**: one or more parts. More than one opens a popout: priority sliders that always sum to 100 % (head 50→90 = hands 10).
+- **From**: one or more parts. More than one shows a **Priority** fold (accordion inside the card, not a popup): sliders that
+  always sum to 100 % (head 50→90 = hands 10).
 - **Range**: Exact (default) / Movement. Movement re-centres on the shaft (base, stomach) so it does not drift.
 
-**Multi-axis** (global section above the three cards)
+**Multi-axis card**: one card holding its global settings at the top and three sub-cards below (Pitch & Surge, Roll & Sway,
+Twist). Sub-cards are flat folds, not raised cards (DESIGN rule: no card in a card).
 - **Scale**: degrees of angle that count as full travel (default ±30°). Applies to roll and pitch, and to sway/surge when linked.
 - **Center base**: when roll/pitch happen, sway/surge keep the Fleshlight's base centred. Centre = where the shaft, base and
   stomach are.
@@ -43,13 +45,14 @@ job), carry tip, tip counts most, roll/pitch/twist-from selects (the driver deci
 Same card style per axis: Stroke, Pitch & Surge, Roll & Sway, Twist. No switches. Axes not generated: grey and folded.
 Each axis (each of the four axes in a linked pair has its own values):
 - **Intensity**: strokes longer/shorter around their own middle.
-- **Range** lo-hi + **speed threshold** (popout): points outside the range are scaled in; but where the move is at or below the
+- **Range** lo-hi + **speed threshold** (fold inside the card): points outside the range are scaled in; but where the move is at or below the
   threshold speed, the points are moved (shifted), not shrunk, so small moves near the edge keep their size.
 - **Even out** (was Smoothing): evens speed/size across strokes in a stretch without moving where they are on the shaft
   (slow drift up or down is kept).
-- **Round turns** + popout threshold for what counts as a turn.
+- **Round turns** + fold with the threshold for what counts as a turn.
 - **Speed limit**: lowers the distance between two points, shrinking both ends evenly toward their middle; never moves timing.
-- **Skip tiny moves** by speed threshold (More): deletes the point that makes such a move.
+- **Skip tiny moves** (More): removes points that barely change the curve (whether the point is there or not hardly shows).
+  Same maths as the automatic point reduction on save, but a visible amount you set.
 - **Timing** offset (More).
 
 Multi-axis global in Adjust: **Stroke adjustment** — lowers stroke height the more the combined roll+pitch angle leaves centre
