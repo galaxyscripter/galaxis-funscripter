@@ -1,72 +1,69 @@
-# Generate tab plan (2026-12-10, to approve)
+# Generate + Adjust plan (Tim's structure, 2026-12-10, to approve)
 
-Mockups: canvas page **gen** "Generate tab: controls (to approve)", boards G1-G3 dark + light
-(https://claude.ai/artifact/4wbEkYwFHD8TF23Cpw14uj). Code checked: `claude/studio-models` on Tim's Mac (cc14ae8).
+Mockups: canvas page **gen** (https://claude.ai/artifact/4wbEkYwFHD8TF23Cpw14uj), boards G1-G4 dark + light.
+Code checked: `claude/studio-models` on Tim's Mac (cc14ae8). Every explanation (card, section, control) sits behind an ⓘ.
 
-## Split of jobs (keep the two steps)
-- **Generate** = how tracking becomes motion: which part drives each axis, how depth is read, what happens when a part is lost.
-  Changes re-generate (0.5 s after the last change). Engine: `Gen` in `engine/core/src/track/result.rs`, `GenOptions` in `api.ts`.
-- **Adjust** = shape of the output, instant, per stretch: range, intensity, smoothing, invert, offset... `AxisShape` in `api.ts`.
-- Scope at the top of both: **Only A1 / All of view A / Whole video** (default: all of the view). A section with its own
-  settings says so and has **Same as view A** to drop them.
+## Jobs
+- **Generate** = as accurate to the tracking as possible. Use it once tracking is good. No feel controls here.
+- **Adjust** = feel and style (intensity, range, speed), and fixing what accuracy leaves (e.g. not enough intensity). Per stretch.
+- Nothing is final until **Save**. Note for the Editor step: decide how live layers (Stroke adjustment, Adjust) treat hand edits.
 
-## Generate tab (G1, G2)
-Basic = always shown. Advanced = under **More** in each card. *New* = engine has no knob yet.
+## Generate
+Scope: whole section, or one part of it (Highlight range on the timeline), per axis.
+Timeline: each axis has its own block row under Sections/Views, split like section blocks; **generated = green (axis colour),
+not generated = grey**. Click a block + Generate makes just that piece.
 
-**Stroke card**
-| Control | Type | Default | Level | Engine |
-|---|---|---|---|---|
-| From: Whoever leads (auto) / Hands / Mouth / Hips | select | auto | basic | `parts`, `strongest`, `lead` |
-| Depth: Exact / Fit / Movement | segmented | Fit | basic | `depth` |
-| Steadiness (calms model jitter before scripting) | slider Off-Strong | Medium | basic | *new* |
-| Deepest is here / Shallowest is here | 2 buttons at playhead | not set | basic | `top`, `bottom` |
-| Mouth over hands | slider 0-100 % | 60 % | adv | `mouth` |
-| Range from what touches the shaft | slider | 100 % | adv | `touch` |
-| Other parts add to the range | slider | 100 % | adv | `reach` |
-| Only as much as they move | slider | 70 % | adv | `moving` |
-| Even out strokes | slider | 0 % | adv | `even` |
-| Keep the shape between turns | slider | 0 % | adv | `detail` |
-| Sensitivity | slider 0.5-2× | 1× | adv | `sense` |
-| Padding around the parts | slider 0-2 | 0 | adv | `pad` |
-| Face or hand lost: Hold / Fill in / Pause | segmented | Fill in | adv | `bridge` + *new* hold/pause |
-| Carry the tip on a fixed shaft | switch | on | adv | `carry` |
-| Tip counts most | switch | on | adv | `tip` |
-| Use audio for timing | switch | off | adv | existing option |
+Glitch guard (trial, shown as marks on part lanes + "To look at"; Tim decides after testing): jump filter (impossible one-frame
+leap that comes back), size check (box grows/shrinks > ~40 % for a few frames), flicker merge (in/out < 0.3 s), skip
+low-confidence model frames. Removed frames are filled by blending the part's movement before and after.
 
-**Multi-axis card** (switch in the header turns all extra axes off)
-| Control | Type | Default | Level | Engine |
-|---|---|---|---|---|
-| Amount | slider 0-200 % | 100 % | basic | existing "Multi-axis intensity" |
-| Roll from: Shaft lean / Head tilt / Off | select | Shaft lean | basic | `lean`; head tilt *new* |
-| Pitch from: Head nod / Shaft tilt / Off | select | Head nod | basic | `solid`; source pick *new* |
-| Twist from: Her hand turning / Off | select | hand | basic | `solid` (hand twist deg) |
-| Sway and surge follow the base | switch | on | basic | `along` > 0 |
-| Straighten towards the base | slider | 80 % | adv | `settle` |
-| Pitch the other way | switch | off | adv | `other` |
-| How far sway goes along | slider | 100 % | adv | `along` |
+Driver missing in a frame: blend that part's movement before and after across the gap (not a setting).
 
-Why these sources: the head often drives pitch/roll (fusion decision 2026-12-08); with models leading, Face Landmarker gives
-head tilt/nod directly, so it becomes a pickable source.
+**Stroke card** (switch = generate this axis)
+- **From**: one or more parts. More than one opens a popout: priority sliders that always sum to 100 % (head 50→90 = hands 10).
+- **Range**: Exact (default) / Movement. Movement re-centres on the shaft (base, stomach) so it does not drift.
 
-## Adjust tab additions (G3)
-Keep what is there (Range two-handle, Intensity, Smoothing, Invert basic; Height, Skip tiny moves, Timing under More). Add:
-| Control | Type | Default | Level | Engine |
-|---|---|---|---|---|
-| Speed limit (red marks on the curve where it clips; "3 places over") | slider 100-600 /s | device's limit | adv | *new*, per axis |
-| Points: Every frame / Turns / Fewest | segmented | Turns | adv | `generate::simplify` exists, not wired |
-Smoothing default for model-led sections: 40 ms stroke, 80 ms other axes (models jitter more than the tracker).
+**Multi-axis** (global section above the three cards)
+- **Scale**: degrees of angle that count as full travel (default ±30°). Applies to roll and pitch, and to sway/surge when linked.
+- **Center base**: when roll/pitch happen, sway/surge keep the Fleshlight's base centred. Centre = where the shaft, base and
+  stomach are.
 
-## Generate still works with model tracking? (code check)
-Yes in principle: `lead::apply` (plan.rs) writes the models' head/hand boxes back into the same `Raw` boxes, in pixels, that
-`build` reads, so Generate uses them with no change. Risks to check on Abigail Mac's video:
-1. Face Landmarker box is shaped differently from a hand-drawn head box (ratio 1.6-2.6), so mouth depth may sit higher/lower:
-   Fit hides it, Exact shows it. Deepest/Shallowest buttons fix it.
-2. Model jitter goes straight into the stroke: hence Steadiness.
-3. Stroke needs Base and Tip boxes (`axis_of`); sections tracked with models only and no base/tip give no stroke.
+**Pitch & Surge card** — pitch = angle of the driving part to the shaft.
+From · Range Exact/Movement · Invert pitch · Invert surge · **Link** (unlinked: surge gets its own From, Invert, Range).
+
+**Roll & Sway card** — roll = angle of the driving part to the shaft.
+From · Range Exact/Movement · Invert roll · Invert sway · **Link** (same as above).
+
+**Twist card**: From · Range · Invert twist · **Smoothing** (twist tracking is noisy; higher = more even, lower = closer to tracker).
+
+Removed (Tim): deepest/shallowest, mouth over hands, touch/reach/moving, even out, detail, sensitivity, face/hand lost (tracker's
+job), carry tip, tip counts most, roll/pitch/twist-from selects (the driver decides), sway+surge follow base, along, Fit, Steadiness.
+
+## Adjust
+Same card style per axis: Stroke, Pitch & Surge, Roll & Sway, Twist. No switches. Axes not generated: grey and folded.
+Each axis (each of the four axes in a linked pair has its own values):
+- **Intensity**: strokes longer/shorter around their own middle.
+- **Range** lo-hi + **speed threshold** (popout): points outside the range are scaled in; but where the move is at or below the
+  threshold speed, the points are moved (shifted), not shrunk, so small moves near the edge keep their size.
+- **Even out** (was Smoothing): evens speed/size across strokes in a stretch without moving where they are on the shaft
+  (slow drift up or down is kept).
+- **Round turns** + popout threshold for what counts as a turn.
+- **Speed limit**: lowers the distance between two points, shrinking both ends evenly toward their middle; never moves timing.
+- **Skip tiny moves** by speed threshold (More): deletes the point that makes such a move.
+- **Timing** offset (More).
+
+Multi-axis global in Adjust: **Stroke adjustment** — lowers stroke height the more the combined roll+pitch angle leaves centre
+(less fall-out). One setting, subtle, default ~20 %. Updates live as things change.
+
+**Order** (first → last): Even out → Intensity → Range (+threshold) → Stroke adjustment (needs final roll/pitch) → Round turns
+→ Speed limit → Skip tiny moves → Timing → point reduction on save (automatic; only drops points whose removal changes the
+curve by less than ~1 %, so feel is kept).
+
+## Does Generate work with model tracking? (code check)
+`lead::apply` writes model head/hand boxes into the same `Raw` boxes (pixels) that `build` reads, so yes. To check on Abigail
+Mac's video: face box shape vs hand-drawn head box, model jitter, no stroke where base/tip are missing.
 
 ## Build order (Sonnet)
-0. Run Generate on Abigail Mac's video, look at the curve, note risks 1-3.
-1. Regroup existing controls into Stroke / Multi-axis cards with More folds, scope row, auto re-generate.
-2. Steadiness (smooth model boxes before scripting) + lost-part Hold/Fill in/Pause.
-3. Axis source selects (head tilt for roll, head nod for pitch).
-4. Adjust: speed limit per axis with clip marks; Points via `simplify` (preview + save).
+0. Run Generate on Abigail Mac's video. 1. Generate cards + axis block rows + per-piece generate. 2. Multi-driver priority popout +
+gap blending. 3. Multi-axis globals (scale, center base), link/unlink. 4. Glitch guard with marks. 5. Adjust cards and the order
+above (new: range threshold, even out, round turns, speed limit, tiny moves by speed, stroke adjustment, auto point reduction).
